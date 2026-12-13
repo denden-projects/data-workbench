@@ -6,7 +6,11 @@ while True:
     choice = input("Roll the dice? (y/n): ").lower()
     
     if choice == 'y':
-        num_dice = int(input("How many dice would you like to roll? "))
+        try:
+            num_dice = int(input("How many dice would you like to roll? "))
+        except ValueError:
+            print("Please enter an integer.")
+            continue
         dice = []
         for i in range(num_dice):
             dice.append(random.randint(1, 6))
